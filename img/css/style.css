@@ -57,9 +57,11 @@ footer p {
 
  #gallery img {
    max-width: 100%;
+ }
 
-#gallery figure
+#gallery figure {
     text-align: center;
+}
 
 @media screen and (min-width: 60em) {
     figure {
@@ -75,4 +77,38 @@ footer p {
         margin-left: 1rem;
     }
 
+figure img {
+        max-width: 100%;
+        height: auto;
+    }
+
+}   
+
+#lit div {
+    max-width: 100%;
+    columns: 2;
+}
+
+/* large screen size */
+
+@media screen and (min-width: 100em) {
+
+    #gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+hr {
+    display: none;
+}
+
+
+#gallery h2 {
+    grid-column: 1 / -1;
+}
+
+figure {
+    display: block;
 }
