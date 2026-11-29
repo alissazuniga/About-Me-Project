@@ -16,6 +16,45 @@ h2 {
     margin: 0.5em 0;
 }
 
+#videos {
+    text-align: center;
+}
+
+#videos iframe {
+    display: block;
+    width: min(560px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    border: 6px solid bisque;
+    border-radius: 1rem;
+    box-shadow: 0 0 0 6px #b3088c, 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.video-with-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.video-with-caption p {
+    max-width: 20rem;
+    margin: 0;
+    font-size: 2rem;
+    text-align: left;
+}
+
+@media screen and (max-width: 60em) {
+    .video-with-caption {
+        flex-direction: column;
+    }
+
+    .video-with-caption p {
+        text-align: center;
+    }
+}
+
 footer {
     position: fixed;
     bottom: 0;
