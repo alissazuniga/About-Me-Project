@@ -101,10 +101,50 @@
 <p>Here goes a full preview of my midterm website</p>
 </div>
 
+<section id="contact">
+<h2>Contact Me:</h2>
+<form method="post" action="https://api.web3forms.com/submit">
+    <input type="hidden" name="access_key" value="636b8bc0-0914-41c5-a252-293aa23f202e">
+    <input type="hidden" name="subject" value="New message from my About Me page">
+    <input type="hidden" name="redirect" value="https://alissazuniga.github.io/About-Me-Project/img/thanks.html">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name"><br><br>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email"><br><br>
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" name="phone"><br><br>
+    <label for="phone-type">Phone type:</label>
+    <select id="phone-type" name="phone-type">
+        <option value="">Select a phone type</option>
+        <option value="mobile">Mobile</option>
+        <option value="home">Home</option>
+        <option value="work">Work</option>
+        <option value="other">Other</option>
+    </select><br><br>
+    <label for="message">Message:</label><br>
+    <textarea id="message" name="message"></textarea><br><br>
+    <p>Would you like a follow-up?</p>
+    <ul>
+        <li>
+            <input type="radio" id="follow-up-yes" name="follow-up" value="yes">
+            <label for="follow-up-yes">Yes</label>
+        </li>
+        <li>
+            <input type="radio" id="follow-up-no" name="follow-up" value="no">
+            <label for="follow-up-no">No</label>
+        </li>
+    </ul>
+    <div data-class="h-captcha" data-captcha="true"></div>
+    <input type="submit" value="Send Message">
+</form>
+
+
+
 </section>
 <footer>
     <p>Alissa Zuniga © 2026</p>
 </footer>
 
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
