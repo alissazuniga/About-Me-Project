@@ -151,3 +151,82 @@ hr {
 figure {
     display: block;
 }
+
+
+/* Contact form */
+#contact {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+#contact fieldset {
+  background-color: #f5f0ff;
+  border: 2px solid #7048a8;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+#contact legend {
+  font-weight: bold;
+  padding: 0 0.5rem;
+}
+
+#contact label {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+#contact input[type="text"],
+#contact input[type="email"],
+#contact input[type="tel"],
+#contact select,
+#contact textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #888;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#contact textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+#contact ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#contact li {
+  margin: 0.4rem 0;
+}
+
+#contact button[type="submit"],
+#contact input[type="submit"] {
+  background-color: #7048a8;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#contact button[type="submit"]:hover,
+#contact input[type="submit"]:hover {
+  background-color: #54347f;
+}
+
+@media (max-width: 480px) {
+  #contact {
+    padding: 0.5rem;
+  }
+
+  #contact fieldset {
+    padding: 1rem;
+  }
+}
