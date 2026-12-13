@@ -1,37 +1,99 @@
 /* make scrolling smooth */
-
+html {
+    scroll-behavior: smooth;
+}
 
 /* 
  get rid of padding & sizing on body so
  header is at top
 */
-
+body {
+    margin: 0;
+    padding: 0;
+}
 
 /* add some padding back to rest of page */
-
+main,
+body > section {
+    padding: 1rem 2rem;
+}
 
 /* navbar */
-
-
+.navbar {
+    position: relative;
+    background-color: #b3088c;
+}
 
 /* logo */
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
 
+.logo img {
+    width: 96px;
+    height: auto;
+}
 
+.logo h1 {
+    margin: 0;
+}
 
 /* navigation list */
+.navbar-links ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
+.navbar-links li {
+    border-top: 1px solid bisque;
+}
 
 /*  
  style all a tags in header 
  and then on hover
 */
+.navbar a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: bisque;
+    text-align: center;
+    text-decoration: none;
+}
 
-
-
-
+.navbar a:hover,
+.navbar a:focus {
+    background-color: bisque;
+    color: #b3088c;
+}
 
 /* 
 media query for non-mobile nav bar
 min-width set to width of nav elements 
 such that no text wraps 
 */
+@media screen and (min-width: 60rem) {
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        justify-content: flex-start;
+    }
+
+    .navbar-links ul {
+        flex-direction: row;
+    }
+
+    .navbar-links li {
+        border-top: 0;
+    }
+}
