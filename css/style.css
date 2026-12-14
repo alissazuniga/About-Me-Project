@@ -1,34 +1,144 @@
-body {
-    font-family: Irih Grover, Unkempt, sans-serif;
-    background-color: #da10ae;
-    color: bisque;
-    font-size: 50px;
-    margin: 0;
-    padding-bottom: 90px;
+:root {
+    color-scheme: light;
+    --page-color: #da10ae;
+    --text-color: bisque;
+    --accent-color: #b3088c;
+    --gallery-border: #b30808;
 }
 
-h1,h2,h3, h4, h5, h6 {
-    font-size: 40px;
-    text-align: center;
+/* Base colors and typography keep the page consistent across sections. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--page-color);
+    color: var(--text-color);
+    font-family: "Unkempt", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Irish Grover", "Unkempt", sans-serif;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 h2 {
-    margin: 0.5em 0;
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+main {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+}
+
+main > section,
+main > article {
+    margin-block: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+/* The introduction and hobbies sections pair the personal content with the theme. */
+#bio {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    background-color: var(--accent-color);
+    border-radius: 1rem;
+}
+
+#bio .portrait {
+    display: block;
+    width: min(100%, 16rem);
+    height: auto;
+    margin-inline: auto;
+    border: 5px solid var(--text-color);
+    border-radius: 50%;
+    background-color: #f5f0ff;
+}
+
+#hobbies ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+#hobbies li {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: var(--accent-color);
+}
+
+#hobbies li:nth-child(even) {
+    background-color: #1c0ebc;
+    color: #0bf70b;
+}
+
+#gallery {
+    border: 2px solid var(--gallery-border);
+    border-radius: 1rem;
+}
+
+/* The grid fills available space; hover motion is limited to hover-capable devices. */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+}
+
+.gallery-grid figure {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: var(--accent-color);
+    text-align: center;
+}
+
+.gallery-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 180ms ease, filter 180ms ease;
+}
+
+.gallery-grid figcaption {
+    padding: 0.75rem;
+}
+
+@media (hover: hover) {
+    .gallery-grid figure:hover img {
+        transform: scale(1.04);
+        filter: brightness(1.08);
+    }
+}
+
+#lit div {
+    columns: 1;
+    column-gap: 2rem;
+}
+
+#lit p {
+    margin-top: 0;
+    break-inside: avoid;
 }
 
 #videos {
     text-align: center;
-}
-
-#videos iframe {
-    display: block;
-    width: min(560px, 100%);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    box-sizing: border-box;
-    border: 6px solid bisque;
-    border-radius: 1rem;
-    box-shadow: 0 0 0 6px #b3088c, 0 12px 24px rgba(0, 0, 0, 0.3);
 }
 
 .video-with-caption {
@@ -38,14 +148,103 @@ h2 {
     gap: 2rem;
 }
 
+#videos iframe {
+    display: block;
+    width: min(560px, 100%);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 6px solid var(--text-color);
+    border-radius: 1rem;
+    box-shadow: 0 0 0 6px var(--accent-color), 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
 .video-with-caption p {
     max-width: 20rem;
     margin: 0;
-    font-size: 2rem;
+    font-size: 1.25rem;
     text-align: left;
 }
 
-@media screen and (max-width: 60em) {
+#contact {
+    max-width: 48rem;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+#contact label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+}
+
+#contact input[type="text"],
+#contact input[type="email"],
+#contact input[type="tel"],
+#contact select,
+#contact textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #888;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#contact textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+#contact ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+#contact li {
+    margin: 0.4rem 0;
+}
+
+#contact input[type="submit"] {
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 6px;
+    background-color: #7048a8;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#contact input[type="submit"]:hover {
+    background-color: #54347f;
+}
+
+footer {
+    padding: 1rem;
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    text-align: center;
+}
+
+footer p {
+    margin: 0.25rem;
+}
+
+footer a {
+    color: inherit;
+}
+
+@media screen and (min-width: 60rem) {
+    #lit div {
+        columns: 2;
+    }
+}
+
+/* Tablet and phone layouts stack content before it becomes cramped. */
+@media screen and (max-width: 60rem) {
+    #bio {
+        grid-template-columns: minmax(8rem, 12rem) 1fr;
+    }
+
     .video-with-caption {
         flex-direction: column;
     }
@@ -55,178 +254,29 @@ h2 {
     }
 }
 
-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    background-color: #b3088c;
-    color: bisque;
-    padding: 1rem 0;
-    font-size: 1rem;
-}
-
-footer p {
-    margin: 0;
-}
-
-#hobbies ul li:nth-child(even) {
-    background-color: #1c0ebc;
-    color: rgb(11, 247, 11);
-}
-
-#hobbies {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-#hobbies h2 {
-    margin-bottom: 0.25em;
-}
-
-#hobbies ul {
-    margin-top: 0.25em;
-}
-
- #gallery {
-    border: 2px solid #b30808;
- }
-
- #gallery img {
-   max-width: 100%;
- }
-
-#gallery figure {
-    text-align: center;
-}
-
-@media screen and (min-width: 60em) {
-    figure {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
+@media screen and (max-width: 40rem) {
+    #bio {
+        grid-template-columns: 1fr;
+        text-align: center;
     }
 
-    figcaption {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 1.25rem;
-        margin-left: 1rem;
+    main > section,
+    main > article {
+        margin-block: 1rem;
+        padding: 1rem;
     }
 
-figure img {
-        max-width: 100%;
-        height: auto;
-    }
-
-}   
-
-#lit div {
-    max-width: 100%;
-    columns: 2;
-}
-
-/* large screen size */
-
-@media screen and (min-width: 100em) {
-
-    #gallery {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+    #contact {
+        padding: 0.5rem;
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-hr {
-    display: none;
-}
-
-
-#gallery h2 {
-    grid-column: 1 / -1;
-}
-
-figure {
-    display: block;
-}
-
-
-/* Contact form */
-#contact {
-  max-width: 48rem;
-  margin: 2rem auto;
-  padding: 1rem;
-}
-
-#contact fieldset {
-  background-color: #f5f0ff;
-  border: 2px solid #7048a8;
-  border-radius: 12px;
-  padding: 1.25rem;
-}
-
-#contact legend {
-  font-weight: bold;
-  padding: 0 0.5rem;
-}
-
-#contact label {
-  display: inline-block;
-  margin-bottom: 0.35rem;
-}
-
-#contact input[type="text"],
-#contact input[type="email"],
-#contact input[type="tel"],
-#contact select,
-#contact textarea {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0.7rem;
-  border: 1px solid #888;
-  border-radius: 6px;
-  font: inherit;
-}
-
-#contact textarea {
-  min-height: 8rem;
-  resize: vertical;
-}
-
-#contact ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-#contact li {
-  margin: 0.4rem 0;
-}
-
-#contact button[type="submit"],
-#contact input[type="submit"] {
-  background-color: #7048a8;
-  color: white;
-  border: 0;
-  border-radius: 6px;
-  padding: 0.75rem 1.25rem;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#contact button[type="submit"]:hover,
-#contact input[type="submit"]:hover {
-  background-color: #54347f;
-}
-
-@media (max-width: 480px) {
-  #contact {
-    padding: 0.5rem;
-  }
-
-  #contact fieldset {
-    padding: 1rem;
-  }
+    .gallery-grid img {
+        transition: none;
+    }
 }
