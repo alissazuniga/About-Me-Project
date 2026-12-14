@@ -77,16 +77,71 @@
     </section>
 
     <article id="lit">
-        <h2>Reading Corner: Alice in Wonderland</h2>
-        <div>
-<p>Alice opened the door and found that it led into a small passage, not much larger than a rat-hole: she knelt down and looked along the passage into the loveliest garden you ever saw. How she longed to get out of that dark hall, and wander about among those beds of bright flowers and those cool fountains, but she could not even get her head through the doorway.</p>
+        <h2>Making a Web Page Move: My First Look at CSS Animation</h2>
+        <div class="article-copy">
+            <p>Before this project, I thought animation on a website probably meant using complicated software or writing a lot of JavaScript. It turns out CSS can handle some useful motion on its own. I have been learning that a little movement can make a page feel more alive, but it should also have a reason. If every heading, button, and picture is bouncing around, it gets distracting fast. I wanted to find out how CSS animations work and try a couple of small examples that could actually fit on my About Me site.</p>
 
-<p>The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well. Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.</p>
+            <h3>What is a CSS animation?</h3>
+            <p>A CSS animation changes an element’s styles over time. The basic setup has two parts: an animation property on the element and a matching <code>@keyframes</code> rule that describes what changes. I think of keyframes like checkpoints in a short video. The <code>from</code> or <code>0%</code> keyframe is the beginning, and <code>to</code> or <code>100%</code> is the end. You can add points in between if you want to control more of the motion. The browser fills in the frames between those checkpoints, which is called interpolation. According to MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using">CSS animation guide</a>, CSS also lets us set timing, delay, direction, and how many times the animation repeats.</p>
 
-<p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, 'and what is the use of a book,' thought Alice 'without pictures or conversation?'</p>
+            <h3>Example one: a small entrance</h3>
+            <p>For the first example, I made a sample card move up a little and fade into view when the page loads. That kind of entrance could help draw attention to a feature or a welcome message. The effect is short on purpose: it gets noticed once and then lets the reader focus on the content. The code names the animation <code>card-arrives</code>, gives it a duration of 700 milliseconds, and uses <code>ease-out</code> so it slows down as it reaches the final position.</p>
+        </div>
 
+        <figure class="animation-demo animation-demo--entrance">
+            <div class="demo-card">
+                <span class="demo-kicker">CSS ANIMATION</span>
+                <strong>A little motion, right on cue.</strong>
+                <span>One short entrance, then back to reading.</span>
+            </div>
+            <figcaption>Example 1: the card fades in and slides gently upward.</figcaption>
+        </figure>
 
-</div>
+        <pre class="code-sample"><code>.demo-card {
+  animation: card-arrives 700ms ease-out both;
+}
+
+@keyframes card-arrives {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</code></pre>
+
+        <div class="article-copy">
+            <h3>Example two: a calm, repeating pulse</h3>
+            <p>The second example is a small dot that gently grows and shrinks. It could work as a loading indicator, but I would not use it just to decorate a page forever. An animation can repeat by using <code>infinite</code>, and its direction can alternate so it moves back and forth instead of snapping to the start. In the example, the scale changes only a little. Keeping the movement subtle makes it easier to look at while still showing what the code is doing.</p>
+            <p>MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes"><code>@keyframes</code> reference</a> explains that percentages mark points along an animation and that <code>from</code> and <code>to</code> are shortcuts for the beginning and end. That helped me understand why a keyframe animation is different from a hover transition. A transition usually responds to a change, like a mouse moving over a button. An animation can run on its own, follow several steps, and repeat without somebody interacting with it.</p>
+        </div>
+
+        <figure class="animation-demo animation-demo--pulse">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="pulse-label">A gentle pulse</span>
+            <figcaption>Example 2: the dot slowly grows and returns to its starting size.</figcaption>
+        </figure>
+
+        <pre class="code-sample"><code>.pulse-dot {
+  animation: gentle-pulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes gentle-pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.18); }
+}</code></pre>
+
+        <div class="article-copy">
+            <h3>Keep motion useful and comfortable</h3>
+            <p>Learning how to make an animation is only part of the job. Some people turn on reduced-motion settings because movement can make them uncomfortable or distract them. MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"><code>prefers-reduced-motion</code> guide</a> shows how a website can detect that preference. In this project, the card animation is removed and the pulsing dot becomes still when the visitor asks for less motion. The information stays available; only the extra movement changes.</p>
+            <p>It is also worth thinking about timing and performance. A very long animation can make people wait, and a fast or constant movement can pull attention away from the words. Simple, short effects are easier to understand. For example, movement on a button can help show that it is interactive, while an animation on a decorative background might not add much. I am trying to ask myself, “Does this movement help someone use or understand the page?” If the answer is no, it probably does not need to be there.</p>
+
+            <h3>What I learned</h3>
+            <p>My biggest takeaway is that CSS animation is not just about making things move. It is a way to guide attention and give feedback, and it works best when the motion is intentional. Keyframes let me describe the beginning, middle, and end, while properties like duration and timing control how the motion feels. The visual examples here use small transformations and opacity changes, so they demonstrate the idea without taking over the article.</p>
+            <p>As a student, I like that I can experiment with these effects using a few lines of CSS and see a result right away. I can imagine using a short entrance animation for a heading or a subtle hover effect in the photo gallery. I also know now that I should include a reduced-motion option and avoid adding movement everywhere just because I can. This is one of those web design details that looks small, but it can change how comfortable and polished a page feels.</p>
+        </div>
     </article>
 </main>
 <section id="videos">
