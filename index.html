@@ -17,13 +17,22 @@
 
 
 <header>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="logo">
             <img src="logo.svg" alt="AZ monogram logo" width="96" height="96">
             <h1>Alissa Zuniga</h1>
         </div>
 
-        <div class="navbar-links">
+        <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+            <span class="menu-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Menu</span>
+        </button>
+
+        <div class="navbar-links" id="primary-navigation">
             <ul>
                 <li><a href="#bio" class="nav-links">Bio</a></li>
                 <li><a href="#gallery" class="nav-links">Gallery</a></li>
@@ -200,5 +209,6 @@
 </footer>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>
