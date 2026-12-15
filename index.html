@@ -10,19 +10,29 @@
 
 <link href="css/style.css" rel="stylesheet">
 <link href="css/nav.css" rel="stylesheet">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 
 </head>
 <body>
 
 
 <header>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="logo">
-            <img src="bob.svg" alt="Blue origami figure" width="200">
-            <h1>Web Dev I</h1>
+            <img src="logo.svg" alt="AZ monogram logo" width="96" height="96">
+            <h1>Alissa Zuniga</h1>
         </div>
 
-        <div class="navbar-links">
+        <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu">
+            <span class="menu-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Menu</span>
+        </button>
+
+        <div class="navbar-links" id="primary-navigation">
             <ul>
                 <li><a href="#bio" class="nav-links">Bio</a></li>
                 <li><a href="#gallery" class="nav-links">Gallery</a></li>
@@ -33,78 +43,115 @@
     </nav>
 </header>
 
-<section id="bio">
-        <img src="avataaars.svg" alt="Avatar" width="400">
+<main id="main-content">
+    <section id="bio" class="intro">
+        <img class="portrait" src="avataaars.svg" alt="Illustrated avatar of Alissa Zuniga" width="280" height="280">
+        <div>
+            <h2>About Me</h2>
+            <p>My name is Alissa Zuniga, and I am a student at Raritan Valley Community College. I am currently taking Web Development I. I have been interested in web development for a while, and I am excited to learn more about how websites are planned, built, and styled. This class gives me a chance to practice those skills by creating a website about myself.</p>
+            <p>I am also interested in graphic design and digital art. I like the way a thoughtful combination of color, images, and layout can make a page feel personal and easy to explore. As I learn more, I want to keep building my skills in both the visual and technical sides of web design. This project lets me experiment with those ideas while learning how to organize content so visitors can find their way around.</p>
+            <p>I live in High Bridge, New Jersey. I am still learning, so I see this site as a work in progress: a place to share a little about who I am now and to keep improving as I gain experience. I look forward to adding new ideas and using what I learn in class to make the site more polished, useful, and expressive.</p>
+        </div>
+    </section>
 
-    <div>
-        <p>Alissa Zuniga</p>
-        <p>High bridge NJ</p>
-    </div>
-</section>
-
-<section>
-
-<div>
-
-<h2>Biography:</h2>
-
-<p>My name is Alissa Zuniga. I am a student at Raritan Valley Community College. I am currently taking Web Development I. I have been interested in web development for a while now and I am excited to learn more about it. I am also interested in graphic design and digital art. In my free time, I enjoy drawing, painting, and playing video games.</p>
-
-
-      </div>
-
-
-            <section>
-
-            <section id="hobbies">         
-
-                <h2>Hobbies:</h2>
-
-<ul>
-    <li>Drawing</li>
-    <li>Painting</li>
-    <li>Playing video games</li>
-    <li>Watching movies</li>
-    <li>Listening to music</li>
-
-
-
-</section>
+    <section id="hobbies">
+        <h2>Hobbies</h2>
+        <p>When I have free time, I enjoy creative activities as well as movies, music, and games. Each hobby gives me a different way to relax and find inspiration.</p>
+        <ul>
+            <li><strong>Drawing:</strong> I enjoy drawing and exploring ideas through images and shapes. It connects with my interest in digital art and graphic design.</li>
+            <li><strong>Painting:</strong> Painting gives me another way to experiment with color and make something of my own.</li>
+            <li><strong>Video games:</strong> I like playing video games in my free time. Games are an enjoyable way to spend time and experience interactive worlds.</li>
+            <li><strong>Movies:</strong> Watching movies is one of the ways I like to spend my downtime.</li>
+            <li><strong>Music:</strong> I enjoy listening to music, whether I am relaxing or working on something creative.</li>
+        </ul>
+        <p>Drawing and painting are especially close to my interests in art and design, while movies, music, and video games give me a variety of ways to unwind. I like having a mix of hobbies that let me make things and enjoy things made by other people. I hope to keep learning new creative skills and finding ways to bring that creativity into my web projects.</p>
+    </section>
 
     <section id="gallery">
+        <h2>Photo Gallery</h2>
+        <div class="gallery-grid">
+            <figure>
+                <img src="img/christmas-640w.jpg.jpg" alt="Christmas decorations" width="640" height="427">
+                <figcaption>Christmas</figcaption>
+            </figure>
+            <figure>
+                <img src="img/dog-640w.jpg.jpg" alt="A dog" width="640" height="427">
+                <figcaption>Dog</figcaption>
+            </figure>
+            <figure>
+                <img src="img/nyc-640w.jpg.jpg" alt="New York City" width="640" height="427">
+                <figcaption>New York City</figcaption>
+            </figure>
+        </div>
+    </section>
 
-        <h2>Photo Gallery:</h2>
+    <article id="lit">
+        <h2>Making a Web Page Move: My First Look at CSS Animation</h2>
+        <div class="article-copy">
+            <p>Before this project, I thought animation on a website probably meant using complicated software or writing a lot of JavaScript. It turns out CSS can handle some useful motion on its own. I have been learning that a little movement can make a page feel more alive, but it should also have a reason. If every heading, button, and picture is bouncing around, it gets distracting fast. I wanted to find out how CSS animations work and try a couple of small examples that could actually fit on my About Me site.</p>
 
-        <hr
-        
-        <figure></figure>
-        
-        <figure></figure>
-            <img src="img/christmas-640w.jpg.jpg" alt="Gallery image 1" width="200">
-            <figcaption>Christmas</figcaption>
-        <figure></figure>
-            <img src="img/dog-640w.jpg.jpg" alt="Gallery image 2" width="200">
-            <figcaption>Dog</figcaption>
-        <figure></figure>
-            <img src="img/nyc-640w.jpg.jpg" alt="Gallery image 3" width="200">
-            <figcaption>New York City</figcaption>
+            <h3>What is a CSS animation?</h3>
+            <p>A CSS animation changes an element’s styles over time. The basic setup has two parts: an animation property on the element and a matching <code>@keyframes</code> rule that describes what changes. I think of keyframes like checkpoints in a short video. The <code>from</code> or <code>0%</code> keyframe is the beginning, and <code>to</code> or <code>100%</code> is the end. You can add points in between if you want to control more of the motion. The browser fills in the frames between those checkpoints, which is called interpolation. According to MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using">CSS animation guide</a>, CSS also lets us set timing, delay, direction, and how many times the animation repeats.</p>
 
+            <h3>Example one: a small entrance</h3>
+            <p>For the first example, I made a sample card move up a little and fade into view when the page loads. That kind of entrance could help draw attention to a feature or a welcome message. The effect is short on purpose: it gets noticed once and then lets the reader focus on the content. The code names the animation <code>card-arrives</code>, gives it a duration of 700 milliseconds, and uses <code>ease-out</code> so it slows down as it reaches the final position.</p>
+        </div>
 
+        <figure class="animation-demo animation-demo--entrance">
+            <div class="demo-card">
+                <span class="demo-kicker">CSS ANIMATION</span>
+                <strong>A little motion, right on cue.</strong>
+                <span>One short entrance, then back to reading.</span>
+            </div>
+            <figcaption>Example 1: the card fades in and slides gently upward.</figcaption>
+        </figure>
 
-<article id="lit"
+        <pre class="code-sample"><code>.demo-card {
+  animation: card-arrives 700ms ease-out both;
+}
 
-</h2></article>Alice in Wonderland:</h2>
+@keyframes card-arrives {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</code></pre>
 
-<div>
-<p>Alice opened the door and found that it led into a small passage, not much larger than a rat-hole: she knelt down and looked along the passage into the loveliest garden you ever saw. How she longed to get out of that dark hall, and wander about among those beds of bright flowers and those cool fountains, but she could not even get her head through the doorway.</p>
+        <div class="article-copy">
+            <h3>Example two: a calm, repeating pulse</h3>
+            <p>The second example is a small dot that gently grows and shrinks. It could work as a loading indicator, but I would not use it just to decorate a page forever. An animation can repeat by using <code>infinite</code>, and its direction can alternate so it moves back and forth instead of snapping to the start. In the example, the scale changes only a little. Keeping the movement subtle makes it easier to look at while still showing what the code is doing.</p>
+            <p>MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes"><code>@keyframes</code> reference</a> explains that percentages mark points along an animation and that <code>from</code> and <code>to</code> are shortcuts for the beginning and end. That helped me understand why a keyframe animation is different from a hover transition. A transition usually responds to a change, like a mouse moving over a button. An animation can run on its own, follow several steps, and repeat without somebody interacting with it.</p>
+        </div>
 
-<p>The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well. Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.</p>
+        <figure class="animation-demo animation-demo--pulse">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="pulse-label">A gentle pulse</span>
+            <figcaption>Example 2: the dot slowly grows and returns to its starting size.</figcaption>
+        </figure>
 
-<p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, 'and what is the use of a book,' thought Alice 'without pictures or conversation?'</p>
+        <pre class="code-sample"><code>.pulse-dot {
+  animation: gentle-pulse 2.4s ease-in-out infinite alternate;
+}
 
+@keyframes gentle-pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.18); }
+}</code></pre>
 
-</div>
+        <div class="article-copy">
+            <h3>Keep motion useful and comfortable</h3>
+            <p>Learning how to make an animation is only part of the job. Some people turn on reduced-motion settings because movement can make them uncomfortable or distract them. MDN’s <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"><code>prefers-reduced-motion</code> guide</a> shows how a website can detect that preference. In this project, the card animation is removed and the pulsing dot becomes still when the visitor asks for less motion. The information stays available; only the extra movement changes.</p>
+            <p>It is also worth thinking about timing and performance. A very long animation can make people wait, and a fast or constant movement can pull attention away from the words. Simple, short effects are easier to understand. For example, movement on a button can help show that it is interactive, while an animation on a decorative background might not add much. I am trying to ask myself, “Does this movement help someone use or understand the page?” If the answer is no, it probably does not need to be there.</p>
 
+            <h3>What I learned</h3>
+            <p>My biggest takeaway is that CSS animation is not just about making things move. It is a way to guide attention and give feedback, and it works best when the motion is intentional. Keyframes let me describe the beginning, middle, and end, while properties like duration and timing control how the motion feels. The visual examples here use small transformations and opacity changes, so they demonstrate the idea without taking over the article.</p>
+            <p>As a student, I like that I can experiment with these effects using a few lines of CSS and see a result right away. I can imagine using a short entrance animation for a heading or a subtle hover effect in the photo gallery. I also know now that I should include a reduced-motion option and avoid adding movement everywhere just because I can. This is one of those web design details that looks small, but it can change how comfortable and polished a page feels.</p>
+        </div>
+    </article>
 </main>
 <section id="videos">
 
@@ -114,6 +161,7 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/dGrSLUbqTxE?si=Mj3-X_0mnlXTkQfv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <p>Here goes a full preview of my midterm website</p>
 </div>
+</section>
 
 <section id="contact">
 <h2>Contact Me:</h2>
@@ -157,8 +205,10 @@
 </section>
 <footer>
     <p>Alissa Zuniga © 2026</p>
+    <p><a href="https://github.com/alissazuniga/About-Me-Project">View this project on GitHub</a></p>
 </footer>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>
